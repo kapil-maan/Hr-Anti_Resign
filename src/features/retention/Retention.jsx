@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { hrApi } from "../../api/hrApi.js";
 import { Pill } from '../../components/Pill.jsx';
 import { Heading } from '../../components/Heading.jsx';
-import { Chart } from '../../components/PulseChart.jsx';
+import { PulseChart } from '../../components/PulseChart.jsx';
 export function Retention({
   d,
   action,
@@ -64,7 +64,7 @@ export function Retention({
     <div className="grid two">
       <div className="card">
         <h2>Team pulse</h2>
-        <Chart d={d} />
+        <PulseChart insights={d.insights} />
       </div>
       <div className="card">
         <h2>Aggregate workforce hours</h2>
@@ -81,3 +81,4 @@ export function Retention({
     </div>
   </>;
 }
+

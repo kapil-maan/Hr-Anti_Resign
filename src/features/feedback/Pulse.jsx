@@ -4,6 +4,7 @@ import { teams } from '../../config/navigation.js';
 import { hrApi } from "../../api/hrApi.js";
 import { Heading } from '../../components/Heading.jsx';
 import { TeamSelect } from '../../components/TeamSelect.jsx';
+import { RatingScale } from '../../components/RatingScale.jsx';
 export function Pulse({
   action,
   busy
@@ -37,27 +38,11 @@ export function Pulse({
         }
       }}>
         <label>Team<TeamSelect value={team} onChange={setTeam} /></label>
-        {[['Workplace satisfaction', satisfaction, setS, 'Very low', 'Very high'], ['Workload', workload, setW, 'Light', 'Very heavy'], ['Career growth', growth, setG, 'Very limited', 'Very strong']].map(([label, value, set, low, high]) => <fieldset key={label}>
-          <legend>
-            {label}
-          </legend>
-          <div className="ratings">
-            {[1, 2, 3, 4, 5].map(n => <button type="button" className={value === n ? 'rating chosen' : 'rating'} onClick={() => set(n)} key={n}>
-              {n}
-            </button>)}
-          </div>
-          <div className="range">
-            <small>
-              {low}
-            </small>
-            <small>
-              {high}
-            </small>
-          </div>
-        </fieldset>)}
+        {[['Workplace satisfaction', satisfaction, setS, 'Very low', 'Very high'], ['Workload', workload, setW, 'Light', 'Very heavy'], ['Career growth', growth, setG, 'Very limited', 'Very strong']].map(([label, value, set, low, high]) => <RatingScale key={label} label={label} value={value} onChange={set} low={low} high={high} />)}
         <label>Optional feedback<textarea value={comment} onChange={e => setComment(e.target.value)} placeholder="What could make work better? Avoid personal details." maxLength={600} /></label>
         <button disabled={busy}>Submit anonymous check-in</button>
       </form>}
     </div>
   </>;
 }
+

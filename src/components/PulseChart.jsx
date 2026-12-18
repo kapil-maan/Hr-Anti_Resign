@@ -1,11 +1,9 @@
 import React from 'react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
-export function Chart({
-  d
-}) {
+export function PulseChart({ insights }) {
   return <div className="chart">
     <ResponsiveContainer width="100%" height={270}>
-      <BarChart data={d.insights.filter(i => !i.hidden)} margin={{
+      <BarChart data={insights.filter(i => !i.hidden)} margin={{
         top: 10,
         right: 12,
         left: -25,
@@ -25,3 +23,4 @@ export function Chart({
     </ResponsiveContainer>
   </div>;
 }
+

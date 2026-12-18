@@ -2,7 +2,8 @@ import React from 'react';
 import { Activity, ArrowRight, CheckCircle2, ClipboardList, HeartHandshake, BriefcaseBusiness, Sparkles } from 'lucide-react';
 import { Pill } from '../../components/Pill.jsx';
 import { Heading } from '../../components/Heading.jsx';
-import { Chart } from '../../components/PulseChart.jsx';
+import { MetricCard } from '../../components/MetricCard.jsx';
+import { PulseChart } from '../../components/PulseChart.jsx';
 import { GrievanceTable } from '../grievances/GrievanceTable.jsx';
 export function Overview({
   d,
@@ -26,20 +27,7 @@ export function Overview({
       </div>
     </div>
     <div className="metrics">
-      {metrics.map(([label, value, Icon, description]) => <div className="card metric" key={label}>
-        <div className="metricIcon">
-          <Icon size={20} />
-        </div>
-        <span>
-          {label}
-        </span>
-        <strong>
-          {value}
-        </strong>
-        <small>
-          {description}
-        </small>
-      </div>)}
+      {metrics.map(([label, value, Icon, description]) => <MetricCard key={label} label={label} value={value} icon={Icon} description={description} />)}
     </div>
     <div className="grid two">
       <div className="card">
@@ -47,7 +35,7 @@ export function Overview({
           <h2>Employee pulse by team</h2>
           <Pill tone="green">5+ responses</Pill>
         </div>
-        <Chart d={d} />
+        <PulseChart insights={d.insights} />
       </div>
       <div className="card">
         <div className="cardhead">
@@ -92,3 +80,4 @@ export function Overview({
     </div>
   </>;
 }
+
