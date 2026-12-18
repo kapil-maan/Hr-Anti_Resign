@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { request } from '../api/client.js';
+import { hrApi } from "../api/hrApi.js";
 export function useWorkspace() {
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
@@ -7,7 +7,7 @@ export function useWorkspace() {
     [busy, setBusy] = useState(false);
   const refresh = useCallback(async () => {
     try {
-      setData(await request('/overview'));
+      setData(await hrApi.overview());
       setError('');
     } catch (e) {
       setError(e.message);

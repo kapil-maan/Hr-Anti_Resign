@@ -50,9 +50,18 @@ export function App() {
   }
   const Page = (role === 'HR' ? hrPages : employeePages)[page];
   return <WorkspaceLayout role={role} page={page} data={data} navigate={navigate} switchRole={switchRole}>
- {error ? <div className="card"><h2>Connection problem</h2><p>{error}</p><button onClick={refresh}>Retry</button></div> : !data ? <p>Loading workspace...</p> : <>
- {notice && <div className="notice" role="status">{notice}<button className="plain" aria-label="Dismiss message" onClick={clearNotice}>×</button></div>}
- {Page && <Page d={data} go={navigate} action={action} busy={busy} employee={role === 'Employee'} />}
- </>}
- </WorkspaceLayout>;
+    {error ? <div className="card">
+      <h2>Connection problem</h2>
+      <p>
+        {error}
+      </p>
+      <button onClick={refresh}>Retry</button>
+    </div> : !data ? <p>Loading workspace...</p> : <>
+      {notice && <div className="notice" role="status">
+        {notice}
+        <button className="plain" aria-label="Dismiss message" onClick={clearNotice}>×</button>
+      </div>}
+      {Page && <Page d={data} go={navigate} action={action} busy={busy} employee={role === 'Employee'} />}
+    </>}
+  </WorkspaceLayout>;
 }

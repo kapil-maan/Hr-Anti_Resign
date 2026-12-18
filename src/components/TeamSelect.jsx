@@ -4,5 +4,9 @@ export function TeamSelect({
   value,
   onChange
 }) {
-  return <select value={value} onChange={e => onChange(e.target.value)}>{teams.map(team => <option key={team}>{team}</option>)}</select>;
+  return <select value={value} onChange={e => onChange(e.target.value)}>
+    {teams.map(team => <option key={team}>
+      {team}
+    </option>)}
+  </select>;
 }
