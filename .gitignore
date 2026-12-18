@@ -3,3 +3,4 @@ dist/
 .env
 server/demo-data.json
 server/demo-data.tmp
+server/demo-data.json.tmp
