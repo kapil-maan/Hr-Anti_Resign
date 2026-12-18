@@ -58,6 +58,13 @@ app.get('/api/insight/:team',wrap(async(req,res)=>{
  try{answer=await ai('Explain team-level workplace metrics from fictional data in 2–3 sentences. Note uncertainty and suggest one supportive action. No individual predictions, identities, or invented facts.',JSON.stringify(summary));}catch{}
  res.json({answer:answer||fallback+'. '+summary.action,source:answer?'Groq':'Rule-based aggregate'});
 }));
+app.patch('/api/employees/:id',wrap(async(req,res)=>{
+ const skills=clean(req.body.skills,300),interests=clean(req.body.interests,300);
+ if(!skills||!interests)return invalid(res,'Enter skills and career interests.');
+ const result=await update('Employees',req.params.id,{skills,interests});
+ if(!result)return res.status(404).json({error:'Profile not found.'});
+ res.json({id:result.id,skills:result.skills,interests:result.interests});
+}));
 app.post('/api/actions',wrap(async(req,res)=>{
  const title=clean(req.body.title,200),team=req.body.team;if(!validTeam(team)||!title)return invalid(res,'Enter a team and action.');
  res.status(201).json(await add('HR Actions',{id:id('A'),created:now(),team,title,owner:clean(req.body.owner,80)||'HR team',status:'Open'}));
@@ -70,3 +77,4 @@ app.use('/api',(req,res)=>res.status(404).json({error:'Endpoint not found.'}));
 app.use((err,req,res,next)=>{console.error(err.message);res.status(500).json({error:'Request failed. Check the local server configuration.'});});
 const dist=fileURLToPath(new URL('../dist',import.meta.url));app.use(express.static(dist));app.get('*',(req,res)=>res.sendFile(dist+'/index.html'));
 const port=Number(process.env.PORT)||3001;app.listen(port,'127.0.0.1',()=>console.log('HR Anti-Resign API http://127.0.0.1:'+port+' | '+(sheetMode?'Google Sheets':'Synthetic local demo')));
+
