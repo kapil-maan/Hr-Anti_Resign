@@ -1,6 +1,10 @@
-# HR Anti-Resign
+# HR Anti-Resign (v0.2.0)
 
 **Identify problems before they become resignations.** A local-first, fictional-data MVP with a React/Vite/Tailwind frontend, Express API, optional Google Sheets and Groq integrations, and a synthetic demo fallback.
+
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the feature-based frontend, reusable modules, injected route dependencies, repository adapters and extension guide.
 
 ## Run locally
 
@@ -58,8 +62,9 @@ Domain and privacy tests are independent of third-party packages. Run both the b
 
 The repository has a main branch and incremental feature/fix/documentation commits. A Git bundle is provided with the handoff so the complete history can be restored without any remote:
 
-    git clone HR-Anti-Resign-v0.1.0.bundle hr-anti-resign
+    git clone HR-Anti-Resign-v0.2.0.bundle hr-anti-resign
     cd hr-anti-resign
     git log --oneline --all
 
 A source ZIP is also provided for convenience; use the bundle for Git history.
+
