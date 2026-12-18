@@ -1,4 +1,4 @@
-import { readFile, writeFile, rename } from 'node:fs/promises';
+import { readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { seed } from '../data.js';
 import { createWriteQueue } from './writeQueue.js';
 
@@ -30,7 +30,15 @@ export function createLocalRepository({
 
   async function persist(next) {
     await writeFile(temp, JSON.stringify(next, null, 2));
-    await rename(temp, file);
+    try {
+      await rename(temp, file);
+    } catch (error) {
+      // Some restricted Windows environments disallow atomic replacement.
+      // Writes remain serialized; direct replacement is a demo-only fallback.
+      if (!['EPERM', 'EACCES'].includes(error.code)) throw error;
+      await writeFile(file, JSON.stringify(next, null, 2));
+      await unlink(temp).catch(() => {});
+    }
     data = next;
   }
 
@@ -59,3 +67,4 @@ export function createLocalRepository({
     }
   };
 }
+

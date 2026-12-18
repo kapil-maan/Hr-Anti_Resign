@@ -45,7 +45,7 @@ test('Sheets adapter initializes once and preserves the shared repository contra
     const response = value => ({ ok: true, json: async () => value });
     if (url.includes('oauth2.googleapis.com')) { authentication++; return response({ access_token:'fake', expires_in:3600 }); }
     if (url.includes('?fields=')) { metadata++; return response({ sheets: Object.keys(tables).map(title=>({properties:{title}})) }); }
-    const match = decodeURIComponent(url).match(/\/values\/'([^']+)'!([^?:]+)(:append)?/);
+    const match = decodeURIComponent(url).match(/\/values\/'([^']+)'!([^?]+?)(:append)?(?:\?|$)/);
     assert.ok(match, url);
     const [, table, cells, append] = match;
     if (options.method === 'POST' && append) {
@@ -69,3 +69,4 @@ test('Sheets adapter initializes once and preserves the shared repository contra
   await repo.update('Feedback', 'F-1', { satisfaction:4 });
   assert.equal((await repo.read('Feedback'))[0].satisfaction, 4);
 });
+
