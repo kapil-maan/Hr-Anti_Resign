@@ -22,8 +22,8 @@ async function google(path='',method='GET',body){
  return r.json();
 }
 const range=(name,cell='A:Z')=>encodeURIComponent("'"+name+"'!"+cell);
-let initialized=false;
-async function init(){
+let initialized=false, initialization;
+async function initialize(){
  if(initialized)return;
  const meta=await google('?fields=sheets.properties.title');
  const titles=new Set(meta.sheets?.map(s=>s.properties.title));
@@ -36,6 +36,7 @@ async function init(){
  }
  initialized=true;
 }
+function init(){if(initialized)return Promise.resolve();if(!initialization)initialization=initialize().catch(e=>{initialization=undefined;throw e;});return initialization;}
 let data;
 async function load(){
  if(data)return data;
@@ -69,3 +70,4 @@ export async function update(table,id,patch){
  await google('/values/'+range(table,'A'+(i+1))+'?valueInputOption=RAW','PUT',{values:[schemas[table].map(k=>obj[k]??'')]});return obj;
  });
 }
+

@@ -5,7 +5,7 @@ export const clean=(v,max=1000)=>String(v??'').trim().slice(0,max);
 export const teams=['Engineering','Design','Operations'];
 export function category(text){
  const s=text.toLowerCase();
- const categories=[['Workload',/workload|deadline|overwork|hours|burnout/],['Career growth',/promotion|career|mentor|growth|training/],['Compensation',/salary|pay|compensation|bonus/],['Workplace conduct',/bully|harass|discrimination|threat|retaliat/],['Policy',/policy|leave|flexible|benefit/]];
+ const categories=[['Workload',/workload|deadline|overwork|hours|burnout|simultaneous projects/],['Career growth',/promotion|career|mentor|growth|training/],['Compensation',/salary|pay|compensation|bonus/],['Workplace conduct',/bully|harass|discrimination|threat|retaliat/],['Policy',/policy|leave|flexible|benefit/]];
  return {category:categories.find(([,r])=>r.test(s))?.[0]||'Other',urgency:/harass|threat|unsafe|retaliat|bully|discrimination/.test(s)?'High':'Normal'};
 }
 export function insights(feedback){
@@ -28,4 +28,5 @@ export function policyFallback(question,policy){
  const section=sections.map(s=>({s,score:words.filter(w=>w.length>3&&(s.split('\n')[0].toLowerCase().includes(w)||s.split('\n')[0].toLowerCase().includes(aliases[w]||'__'))).length})).sort((a,b)=>b.score-a.score)[0];
  return section?.score?section.s.replace(/^([^\n]+)\n/,'According to the sample policy — $1:\n'):'I could not find an answer in the company policy. Please contact HR for clarification.';
 }
+
 
