@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {seed} from './data.js';
+import {category,insights,matches,policyFallback} from './domain.js';
+test('five-response minimum hides small groups',()=>{const f=seed().Feedback.filter((x,i)=>i!==0);assert.equal(insights(f)[0].hidden,true);assert.equal(insights(f)[0].satisfaction,undefined);});
+test('team trends surface workload and growth concerns',()=>{const i=insights(seed().Feedback)[0];assert.equal(i.count,5);assert.ok(i.concerns.includes('High workload'));assert.ok(i.concerns.includes('Limited career growth'));});
+test('urgent safety concerns merit high urgency',()=>assert.equal(category('A threat was made to me').urgency,'High'));
+test('skills match without individual risk scores',()=>{const d=seed();const results=matches(d.Employees,d.Opportunities);assert.ok(results[0].candidates.some(c=>c.id==='E1'));assert.equal(results[0].candidates[0].risk,undefined);});
+test('unsupported questions route to HR',()=>assert.match(policyFallback('Who owns the company?','# Policy\n## Leave\n18 days'),/contact HR/));
+test('policy lookup returns relevant policy',()=>assert.match(policyFallback('How much annual leave?','# Policy\n## Leave\n18 days'),/18 days/));
